@@ -11,6 +11,7 @@ class CryptoDetailModel extends Equatable {
   final double? priceChange24h;
   final double? priceChangePercentage24h;
   final double? priceChangePercentage7d;
+  final double? priceChangePercentage14d;
   final double? priceChangePercentage30d;
   final double? marketCap;
   final int? marketCapRank;
@@ -23,6 +24,10 @@ class CryptoDetailModel extends Equatable {
   final double? athChangePercentage;
   final double? atl;
   final double? atlChangePercentage;
+  final List<String> categories;
+  final String? homepageUrl;
+  final String? whitepaperUrl;
+  final List<double> sparkline7d;
 
   const CryptoDetailModel({
     required this.id,
@@ -34,6 +39,7 @@ class CryptoDetailModel extends Equatable {
     this.priceChange24h,
     this.priceChangePercentage24h,
     this.priceChangePercentage7d,
+    this.priceChangePercentage14d,
     this.priceChangePercentage30d,
     this.marketCap,
     this.marketCapRank,
@@ -46,12 +52,24 @@ class CryptoDetailModel extends Equatable {
     this.athChangePercentage,
     this.atl,
     this.atlChangePercentage,
+    this.categories = const [],
+    this.homepageUrl,
+    this.whitepaperUrl,
+    this.sparkline7d = const [],
   });
 
   factory CryptoDetailModel.fromJson(Map<String, dynamic> json) {
     final marketData = json['market_data'] as Map<String, dynamic>? ?? {};
     final description = json['description'] as Map<String, dynamic>?;
-    
+    final links = json['links'] as Map<String, dynamic>?;
+    final homepage = (links?['homepage'] as List?)?.cast<String>() ?? const [];
+    final whitepaper = links?['whitepaper'] as String?;
+    final categories = (json['categories'] as List?)?.cast<String>() ?? const [];
+    final sparklinePrices = (marketData['sparkline_7d']?['price'] as List?)
+            ?.map((e) => (e as num).toDouble())
+            .toList() ??
+        const [];
+
     return CryptoDetailModel(
       id: json['id'] as String? ?? '',
       symbol: json['symbol'] as String? ?? '',
@@ -64,6 +82,8 @@ class CryptoDetailModel extends Equatable {
           (marketData['price_change_percentage_24h'] as num?)?.toDouble(),
       priceChangePercentage7d:
           (marketData['price_change_percentage_7d'] as num?)?.toDouble(),
+      priceChangePercentage14d:
+          (marketData['price_change_percentage_14d'] as num?)?.toDouble(),
       priceChangePercentage30d:
           (marketData['price_change_percentage_30d'] as num?)?.toDouble(),
       marketCap: (marketData['market_cap']?['usd'] as num?)?.toDouble(),
@@ -80,6 +100,10 @@ class CryptoDetailModel extends Equatable {
       atl: (marketData['atl']?['usd'] as num?)?.toDouble(),
       atlChangePercentage:
           (marketData['atl_change_percentage']?['usd'] as num?)?.toDouble(),
+      categories: categories,
+      homepageUrl: homepage.isNotEmpty ? homepage.first : null,
+      whitepaperUrl: whitepaper,
+      sparkline7d: sparklinePrices,
     );
   }
 
@@ -101,6 +125,7 @@ class CryptoDetailModel extends Equatable {
         priceChange24h,
         priceChangePercentage24h,
         priceChangePercentage7d,
+        priceChangePercentage14d,
         priceChangePercentage30d,
         marketCap,
         marketCapRank,
@@ -113,6 +138,10 @@ class CryptoDetailModel extends Equatable {
         athChangePercentage,
         atl,
         atlChangePercentage,
+        categories,
+        homepageUrl,
+        whitepaperUrl,
+        sparkline7d,
       ];
 }
 

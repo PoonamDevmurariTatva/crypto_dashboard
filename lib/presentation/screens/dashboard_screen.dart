@@ -1,3 +1,4 @@
+import 'package:crypto_dashboard/app/app_string.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -51,7 +52,7 @@ class _WalletHeader extends StatelessWidget {
 
             children: [
               Text(
-                'My Wallet',
+                AppString.myWallet,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.w600,
@@ -107,17 +108,17 @@ class _WalletHeader extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               _WalletAction(
-                label: 'Transfer',
+                label: AppString.transfer,
                 icon: Icons.sync_alt,
                 isDark: isDark,
               ),
               _WalletAction(
-                label: 'Deposit',
+                label: AppString.deposit,
                 icon: Icons.account_balance_wallet_outlined,
                 isDark: isDark,
               ),
               _WalletAction(
-                label: 'Swap',
+                label: AppString.swap,
                 icon: Icons.swap_horiz,
                 isDark: isDark,
               ),
@@ -187,13 +188,13 @@ class _RecentlyViewedSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Recently Viewed',
+              AppString.recentlyViewed,
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
             ),
             Text(
-              'No items yet',
+              AppString.noItems,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: isDark ? Colors.grey[400] : Colors.grey[600],
                   ),
@@ -209,7 +210,7 @@ class _RecentlyViewedSection extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text(
-            'Recently Viewed',
+            AppString.recentlyViewed,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -247,15 +248,28 @@ class _RecentlyViewedSection extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        CircleAvatar(
-                          radius: 14,
-                          backgroundColor:
-                              isDark ? const Color(0xFF374151) : Colors.grey[100],
-                          child: Text(
-                            coin.symbol.toUpperCase().substring(0, 1),
-                            style: TextStyle(
-                              color: isDark ? Colors.white : const Color(0xFF1F2937),
-                              fontWeight: FontWeight.bold,
+
+
+                        Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: isDark ? const Color(0xFF374151) : Colors.grey[100],
+                          ),
+                          child: ClipOval(
+                            child: coin.image.isNotEmpty
+                                ? Image.network(
+                              coin.image,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, __, ___) => Icon(
+                                Icons.currency_bitcoin,
+                                color: isDark ? Colors.grey[400] : Colors.grey[600],
+                              ),
+                            )
+                                : Icon(
+                              Icons.currency_bitcoin,
+                              color: isDark ? Colors.grey[400] : Colors.grey[600],
                             ),
                           ),
                         ),
@@ -355,24 +369,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Crypto Dashboard'),
-        actions: [
-          Container(
-            margin: const EdgeInsets.only(right: 8),
-            decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF374151) : const Color(0xFF6366F1).withOpacity(0.1),
-              shape: BoxShape.circle,
-            ),
-            child: IconButton(
-              icon: const Icon(Icons.summarize),
-              onPressed: () {
-                context.push('/summary');
-              },
-              tooltip: 'View Summary',
-              color: isDark ? Colors.white : const Color(0xFF6366F1),
-            ),
-          ),
-        ],
+        title: const Text(''),
+
       ),
       body: Column(
         children: [
@@ -415,7 +413,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 20),
               child: Text(
-                'Trending',
+                AppString.trending,
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -423,44 +421,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           ),
 
-              // Header section
-          // Column(
-          //   crossAxisAlignment: CrossAxisAlignment.start,
-          //   children: [
-          //     ),
-          //     ),
-          //     const SizedBox(height: 16),
-          //     // Search bar
-          //     // TextField(
-          //     //   controller: _searchController,
-          //     //   decoration: InputDecoration(
-          //     //     hintText: 'Search cryptocurrencies...',
-              //     prefixIcon: Icon(
-              //       Icons.search,
-              //       color: isDark ? Colors.grey[400] : Colors.grey[600],
-              //     ),
-              //     suffixIcon: _searchController.text.isNotEmpty
-              //     ? IconButton(
-              //         icon: Icon(
-              //           Icons.clear,
-              //           color: isDark ? Colors.grey[400] : Colors.grey[600],
-              //         ),
-              //         onPressed: () {
-              //           _searchController.clear();
-              //           context
-              //               .read<DashboardBloc>()
-              //               .add(const DashboardSearch(''));
-              //         },
-              //       )
-              //     : null,
-              //   ),
-              //   onChanged: (value) {
-              //     setState(() {}); // Rebuild to show/hide clear button
-              //     context.read<DashboardBloc>().add(DashboardSearch(value));
-              //   },
-              // ),
-          //  ],
-         // ),
           // List
           Expanded(
             child: BlocBuilder<DashboardBloc, DashboardState>(
@@ -476,8 +436,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       children: [
                         const Icon(Icons.error_outline, size: 64, color: Colors.red),
                         const SizedBox(height: 16),
-                        Text(
-                          'Error: ${state.message}',
+                        Text('${AppString.error}: ${state.message}',
                           style: Theme.of(context).textTheme.bodyLarge,
                           textAlign: TextAlign.center,
                         ),
@@ -488,7 +447,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 .read<DashboardBloc>()
                                 .add(const DashboardLoadMarkets());
                           },
-                          child: const Text('Retry'),
+                          child: const Text(AppString.retry),
                         ),
                       ],
                     ),
@@ -504,7 +463,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           const Icon(Icons.search_off, size: 64),
                           const SizedBox(height: 16),
                           Text(
-                            'No coins found',
+                            AppString.noCoin,
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
                         ],
