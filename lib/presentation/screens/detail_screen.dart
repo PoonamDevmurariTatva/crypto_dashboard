@@ -258,9 +258,9 @@ class _DetailContent extends StatelessWidget {
               coin.priceChangePercentage7d.abs(),
               coin.priceChangePercentage14d.abs(),
               coin.priceChangePercentage30d.abs(),
-              // coin.priceChangePercentage60d.abs(),
-              // coin.priceChangePercentage200d.abs(),
-              // coin.priceChangePercentage1y.abs(),
+              coin.priceChangePercentage60d.abs(),
+              coin.priceChangePercentage200d.abs(),
+              coin.priceChangePercentage1y.abs(),
             ],
           ),
 

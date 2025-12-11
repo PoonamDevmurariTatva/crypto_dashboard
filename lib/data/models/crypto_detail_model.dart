@@ -13,6 +13,9 @@ class CryptoDetailModel extends Equatable {
   final double? priceChangePercentage7d;
   final double? priceChangePercentage14d;
   final double? priceChangePercentage30d;
+  final double? priceChangePercentage60d;
+  final double? priceChangePercentage200d;
+  final double? priceChangePercentage1y;
   final double? marketCap;
   final int? marketCapRank;
   final double? totalVolume;
@@ -41,6 +44,9 @@ class CryptoDetailModel extends Equatable {
     this.priceChangePercentage7d,
     this.priceChangePercentage14d,
     this.priceChangePercentage30d,
+    this.priceChangePercentage60d,
+    this.priceChangePercentage200d,
+    this.priceChangePercentage1y,
     this.marketCap,
     this.marketCapRank,
     this.totalVolume,
@@ -86,6 +92,12 @@ class CryptoDetailModel extends Equatable {
           (marketData['price_change_percentage_14d'] as num?)?.toDouble(),
       priceChangePercentage30d:
           (marketData['price_change_percentage_30d'] as num?)?.toDouble(),
+priceChangePercentage60d:
+          (marketData['price_change_percentage_60d'] as num?)?.toDouble(),
+priceChangePercentage200d:
+          (marketData['price_change_percentage_200d'] as num?)?.toDouble(),
+priceChangePercentage1y:
+          (marketData['price_change_percentage_1y'] as num?)?.toDouble(),
       marketCap: (marketData['market_cap']?['usd'] as num?)?.toDouble(),
       marketCapRank: marketData['market_cap_rank'] as int?,
       totalVolume: (marketData['total_volume']?['usd'] as num?)?.toDouble(),
@@ -127,6 +139,9 @@ class CryptoDetailModel extends Equatable {
         priceChangePercentage7d,
         priceChangePercentage14d,
         priceChangePercentage30d,
+        priceChangePercentage60d,
+        priceChangePercentage200d,
+        priceChangePercentage1y,
         marketCap,
         marketCapRank,
         totalVolume,
