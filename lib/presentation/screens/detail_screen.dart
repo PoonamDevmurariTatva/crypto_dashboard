@@ -256,133 +256,34 @@ class _DetailContent extends StatelessWidget {
             chartValues: [
               coin.priceChangePercentage24h.abs(),
               coin.priceChangePercentage7d.abs(),
-              coin.priceChangePercentage14d.abs(),
               coin.priceChangePercentage30d.abs(),
               coin.priceChangePercentage60d.abs(),
-              coin.priceChangePercentage200d.abs(),
               coin.priceChangePercentage1y.abs(),
             ],
           ),
 
           const SizedBox(height: 20),
 
-          // Volatility Score Card
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF1F2937) : Colors.white,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  AppString.volatilityScore,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: isDark ? Colors.grey[400] : Colors.grey[600],
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    Container(
-                      width: 16,
-                      height: 16,
-                      decoration: BoxDecoration(
-                        color: volatilityColor,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Text(
-                      volatilityScore.toStringAsFixed(2),
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        color: volatilityColor,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  _getVolatilityLabel(volatilityScore),
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: isDark ? Colors.grey[400] : Colors.grey[600],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 24),
-
           // Price Metrics Section
-          Text(
-            AppString.priceMetrics,
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: isDark ? Colors.white : const Color(0xFF1F2937),
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              if (coin.marketCap != null)
+                _MetricRow(
+                  label: 'Market Cap',
+                  value: _formatLargeNumber(coin.marketCap!),
+                ),
+              if (coin.marketCapRank != null)
+                _MetricRow(
+                  label: 'Market Cap Rank',
+                  value: '#${coin.marketCapRank}',
+                ),
+            ],
           ),
-          const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF1F2937) : Colors.white,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Column(
-              children: [
-                _MetricRow(
-                  label: '24h High',
-                  value: coin.high24h != null
-                      ? priceFormatter.format(coin.high24h)
-                      : 'N/A',
-                ),
-                _MetricRow(
-                  label: '24h Low',
-                  value: coin.low24h != null
-                      ? priceFormatter.format(coin.low24h)
-                      : 'N/A',
-                ),
-                _MetricRow(
-                  label: '7d Change',
-                  value: coin.priceChangePercentage7d != null
-                      ? percentageFormatter.format(
-                          coin.priceChangePercentage7d! / 100,
-                        )
-                      : 'N/A',
-                  color: coin.priceChangePercentage7d != null
-                      ? (coin.priceChangePercentage7d! >= 0
-                            ? positiveColor
-                            : negativeColor)
-                      : null,
-                ),
-                _MetricRow(
-                  label: '30d Change',
-                  value: coin.priceChangePercentage30d != null
-                      ? percentageFormatter.format(
-                          coin.priceChangePercentage30d! / 100,
-                        )
-                      : 'N/A',
-                  color: coin.priceChangePercentage30d != null
-                      ? (coin.priceChangePercentage30d! >= 0
-                            ? positiveColor
-                            : negativeColor)
-                      : null,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 24),
 
           // Market Data Section
           Text(
-            AppString.marketData,
+            AppString.statistics,
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
@@ -398,41 +299,62 @@ class _DetailContent extends StatelessWidget {
             ),
             child: Column(
               children: [
-                if (coin.marketCap != null)
-                  _MetricRow(
-                    label: 'Market Cap',
-                    value: _formatLargeNumber(coin.marketCap!),
-                  ),
-                if (coin.marketCapRank != null)
-                  _MetricRow(
-                    label: 'Market Cap Rank',
-                    value: '#${coin.marketCapRank}',
-                  ),
-                if (coin.totalVolume != null)
-                  _MetricRow(
-                    label: '24h Volume',
-                    value: _formatLargeNumber(coin.totalVolume!),
-                  ),
-                if (coin.ath != null)
-                  _MetricRow(
-                    label: 'All Time High',
-                    value: _formatCurrency(coin.ath!),
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    if (coin.marketCap != null)
+                      _MetricRow(
+                        label: 'Market Cap',
+                        value: _formatLargeNumber(coin.marketCap!),
+                      ),
+                    if (coin.totalVolume != null)
+                      _MetricRow(
+                        label: '24h Volume',
+                        value: _formatLargeNumber(coin.totalVolume!),
+                      ),
+
+                  ],
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [if (coin.ath != null)
+                    _MetricRow(
+                      label: '24th High',
+                      value: _formatCurrency(coin.high24h!),
+                    ),
+                    if (coin.atl != null)
+                      _MetricRow(
+                        label: '24th Low',
+                        value: _formatCurrency(coin.low24h!),
+                      ),],),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [if (coin.ath != null)
+                _MetricRow(
+                  label: 'All Time High',
+                  value: _formatCurrency(coin.ath!),
+                ),
                 if (coin.atl != null)
                   _MetricRow(
                     label: 'All Time Low',
                     value: _formatCurrency(coin.atl!),
-                  ),
-                if (coin.circulatingSupply != null)
-                  _MetricRow(
-                    label: 'Circulating Supply',
-                    value: _formatLargeNumber(coin.circulatingSupply!),
-                  ),
-                if (coin.totalSupply != null)
-                  _MetricRow(
-                    label: 'Max Supply',
-                    value: _formatLargeNumber(coin.totalSupply!),
-                  ),
+                  ),],),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    if (coin.circulatingSupply != null)
+                      _MetricRow(
+                        label: 'Circulating Supply',
+                        value: _formatLargeNumber(coin.circulatingSupply!),
+                      ),
+                    if (coin.totalSupply != null)
+                      _MetricRow(
+                        label: 'Max Supply',
+                        value: _formatLargeNumber(coin.totalSupply!),
+                      ),],),
+
+
               ],
             ),
           ),
@@ -651,7 +573,7 @@ class _MetricRow extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
-      child: Row(
+      child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(

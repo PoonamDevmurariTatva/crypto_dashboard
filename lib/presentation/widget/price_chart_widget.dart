@@ -14,7 +14,7 @@ class _PriceChartWidgetState extends State<PriceChartWidget> {
   int selectedIndex = 0;
   int touchedIndex = -1;
 
-  final ranges = ["Today", "1 w", "1 m", "3 m", "1 y"];
+  final ranges = ["Today", "1 w", "1 m", "2 m", "1 y"];
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +25,7 @@ class _PriceChartWidgetState extends State<PriceChartWidget> {
         SizedBox(
           height: 260,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 10),
             child: LineChart(
               _chartData(),
             ),
