@@ -7,7 +7,6 @@ import '../presentation/bloc/detail/detail_bloc.dart';
 import '../presentation/bloc/summary/summary_bloc.dart';
 import '../presentation/screens/dashboard_screen.dart';
 import '../presentation/screens/detail_screen.dart';
-import '../presentation/screens/summary_screen.dart';
 
 /// Application routing configuration
 class AppRouter {
@@ -34,13 +33,7 @@ class AppRouter {
           );
         },
       ),
-      GoRoute(
-        path: '/summary',
-        builder: (context, state) => BlocProvider(
-          create: (context) => SummaryBloc()..add(const SummaryLoad()),
-          child: const SummaryScreen(),
-        ),
-      ),
+
     ],
   );
 }
